@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eenhedentrainer – natuurkunde 4 mavo</title>
+<meta name="description" content="Oefen met het omzetten van eenheden voor natuurkunde, 4 mavo.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚀</text></svg>">
+<style>
+:root{--bg1:#e8f0ff;--bg2:#fbe9ff;--card:#fff;--tx:#1d2340;--mut:#5b6385;--pri:#5b4bff;--pri2:#8a3ffc;--ok:#13a65b;--okbg:#dcf8e8;--bad:#e5484d;--badbg:#ffe4e5;--line:#dfe3f5;--hint:#fff4cc}
+@media(prefers-color-scheme:dark){:root{--bg1:#141833;--bg2:#271336;--card:#1f2447;--tx:#eef0ff;--mut:#a3aad1;--line:#363d6d;--okbg:#10382a;--badbg:#44202a;--hint:#44390f}}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--tx);background:linear-gradient(135deg,var(--bg1),var(--bg2)) fixed;padding:16px}
+main{max-width:640px;margin:0 auto}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+h1{font-size:1.45rem;margin:0}h1 span{display:inline-block;animation:fly 3s ease-in-out infinite}
+@keyframes fly{50%{transform:translate(4px,-5px) rotate(8deg)}}
+.stats{display:flex;gap:8px}
+.pill{background:var(--card);border-radius:99px;padding:4px 14px;font-weight:700;box-shadow:0 2px 8px #0001}
+.card{background:var(--card);border-radius:24px;padding:22px;box-shadow:0 8px 28px #3a2e9022;margin-bottom:14px}
+h2{margin:0 0 8px;font-size:1.2rem}.mut{color:var(--mut)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 16px}
+button{font:inherit;cursor:pointer;border:2px solid var(--line);background:var(--card);color:var(--tx);border-radius:14px;padding:8px 14px;transition:transform .12s,background .12s}
+button:hover{transform:translateY(-2px)}button:focus-visible,input:focus-visible{outline:3px solid var(--pri);outline-offset:2px}
+.chip[aria-pressed=true]{background:var(--pri);border-color:var(--pri);color:#fff;font-weight:700}
+.go{background:linear-gradient(90deg,var(--pri),var(--pri2));color:#fff;border:0;font-weight:800;font-size:1.1rem;padding:12px 26px;border-radius:16px;box-shadow:0 6px 16px #5b4bff55}
+.go:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.bar{height:12px;background:var(--line);border-radius:9px;overflow:hidden;margin-bottom:6px}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffb347,#ff5f8f);transition:width .4s}
+.tag{display:inline-block;background:var(--line);border-radius:99px;padding:2px 12px;font-size:.9rem;font-weight:700}
+.q{font-size:clamp(1.5rem,6vw,2.1rem);font-weight:800;text-align:center;margin:18px 0}
+.q em{font-style:normal;color:var(--pri)}
+.ans{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap}
+input{font:inherit;font-size:1.4rem;width:11em;max-width:100%;padding:10px 14px;border-radius:14px;border:3px solid var(--line);background:var(--card);color:var(--tx);text-align:center}
+.unit{font-size:1.4rem;font-weight:800}
+.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.fb{margin-top:16px;padding:12px 16px;border-radius:14px;min-height:3.2em}
+.fb.ok{background:var(--okbg)}.fb.bad{background:var(--badbg)}.fb.hint{background:var(--hint)}
+.shake{animation:sh .35s}@keyframes sh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.pop{animation:pop .4s}@keyframes pop{50%{transform:scale(1.04)}}
+.big{font-size:3.2rem;text-align:center;margin:4px 0}.sc{font-size:1.8rem;font-weight:800;text-align:center}
+.cf{position:fixed;top:-2rem;font-size:1.6rem;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+[hidden]{display:none!important}
+footer{text-align:center;font-size:.85rem;color:var(--mut)}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <h1><span>🚀</span> Eenhedentrainer</h1>
+ <div class="stats"><div class="pill" title="Totaal aantal punten">⭐ <span id="pt">0</span></div><div class="pill" title="Goede antwoorden op rij">🔥 <span id="st">0</span></div></div>
+</header>
+
+<section id="start" class="card">
+ <h2>Kies wat je wilt oefenen</h2>
+ <p class="mut">Zet getallen om naar een andere eenheid. Een ronde bestaat uit 10 vragen.</p>
+ <div class="chips" id="cats" role="group" aria-label="Onderwerpen"></div>
+ <h2>Niveau</h2>
+ <div class="chips" id="lvl" role="group" aria-label="Niveau">
+  <button class="chip" data-d="makkelijk" aria-pressed="false">🌱 Makkelijk <small>(buureenheden)</small></button>
+  <button class="chip" data-d="normaal" aria-pressed="true">🔥 Normaal <small>(alles door elkaar)</small></button>
+ </div>
+ <button class="go" id="go">Start ronde ▶</button>
+ <p class="mut" id="best"></p>
+</section>
+
+<section id="game" class="card" hidden>
+ <div class="bar" aria-hidden="true"><i id="prog"></i></div>
+ <div style="display:flex;justify-content:space-between"><span class="tag" id="vnr"></span><span class="tag" id="vcat"></span></div>
+ <div class="q" id="q" aria-live="polite"></div>
+ <div class="ans">
+  <input id="inp" inputmode="decimal" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Jouw antwoord" placeholder="Antwoord">
+  <span class="unit" id="u2"></span>
+ </div>
+ <div class="row">
+  <button class="go" id="chk">Controleer</button>
+  <button id="hnt">💡 Hint</button>
+  <button id="nxt" hidden>Volgende ▶</button>
+ </div>
+ <div class="fb" id="fb" role="status" aria-live="polite"></div>
+ <p class="mut" style="text-align:center;margin:10px 0 0;font-size:.9rem">Tip: je mag een komma of punt gebruiken. Kommagetal of machten van tien (bijv. 3x10^5) mag ook.</p>
+</section>
+
+<section id="end" class="card" hidden>
+ <div class="big" id="emo"></div>
+ <div class="sc" id="res"></div>
+ <p class="mut" id="msg" style="text-align:center"></p>
+ <div class="row"><button class="go" id="again">Nog een ronde ▶</button><button id="home">Andere onderwerpen</button></div>
+</section>
+<footer>Werkt volledig in je browser · Geen account, geen internet nodig na het laden</footer>
+</main>
+
+<script>
+(function(){
+'use strict';
+var CATS={
+ lengte:{naam:'Lengte',icon:'📏',units:[['km',1000],['m',1],['dm',.1],['cm',.01],['mm',.001]]},
+ massa:{naam:'Massa',icon:'⚖️',units:[['ton',1000],['kg',1],['g',.001],['mg',1e-6]]},
+ tijd:{naam:'Tijd',icon:'⏱️',units:[['h',3600],['min',60],['s',1],['ms',.001]]},
+ oppervlakte:{naam:'Oppervlakte',icon:'🟦',units:[['km²',1e6],['m²',1],['dm²',.01],['cm²',1e-4],['mm²',1e-6]]},
+ inhoud:{naam:'Inhoud',icon:'🧪',units:[['m³',1000],['dm³',1],['L',1],['mL',.001],['cm³',.001]]},
+ snelheid:{naam:'Snelheid',icon:'🏃',units:[['km/h',1/3.6],['m/s',1]]},
+ energie:{naam:'Energie',icon:'🔋',units:[['MJ',1e6],['kWh',3.6e6],['kJ',1e3],['J',1]]},
+ vermogen:{naam:'Vermogen',icon:'💡',units:[['MW',1e6],['kW',1e3],['W',1]]},
+ druk:{naam:'Druk',icon:'🎈',units:[['bar',1e5],['kPa',1e3],['hPa',100],['Pa',1]]},
+ dichtheid:{naam:'Dichtheid',icon:'🧱',units:[['kg/m³',1],['g/cm³',1000]]}
+};
+var MANT=[1,1.5,2,2.5,3,4,5,6,7,7.5,8,9,12,15,25,36,45,50,72,75,90,120,250,360];
+var N=10,KEY='eenheden-v1';
+
+function rnd(a){return a[Math.floor(Math.random()*a.length)]}
+function r12(x){return Number(x.toPrecision(12))}
+function sig(n){return Number(n).toExponential(11).split('e')[0].replace('.','').replace('-','').replace(/0+$/,'').length}
+
+function gen(keys,diff){
+ for(var t=0;t<2000;t++){
+  var k=rnd(keys),u=CATS[k].units,i=Math.floor(Math.random()*u.length),j=Math.floor(Math.random()*u.length);
+  if(i===j)continue;
+  if(diff==='makkelijk'&&Math.abs(i-j)!==1)continue;
+  var v=r12(rnd(MANT)*Math.pow(10,Math.floor(Math.random()*7)-3));
+  var ratio=r12(u[i][1]/u[j][1]),ans=r12(v*ratio);
+  if(sig(ans)>4||ans<1e-3||ans>1e7||v<1e-3||v>1e7)continue;
+  return {k:k,v:v,from:u[i][0],to:u[j][0],ans:ans,ratio:ratio};
+ }
+ return {k:'lengte',v:2,from:'km',to:'m',ans:2000,ratio:1000};
+}
+
+function fmt(n){
+ var s=n.toFixed(10).replace(/0+$/,'').replace(/\.$/,''),p=s.split('.'),i=p[0];
+ if(i.replace('-','').length>4)i=i.replace(/\B(?=(\d{3})+(?!\d))/g,'\u202f');
+ return p[1]?i+','+p[1]:i;
+}
+function parse(s){
+ s=String(s).replace(/\s/g,'').replace(/,/g,'.').replace(/[−–]/g,'-');
+ var m=s.match(/^(-?\d*\.?\d+)(?:[x×·*]10\^?|e)(-?\d+)$/i);
+ if(m)return r12(Number(m[1])*Math.pow(10,Number(m[2])));
+ return /^-?\d*\.?\d+$/.test(s)?Number(s):NaN;
+}
+function close(a,b){return Math.abs(a-b)<=1e-9*Math.abs(b)}
+
+var $=function(s){return document.querySelector(s)};
+var sel={},diff='normaal',punten=0,best=0,streak=0,G=null;
+try{var sv=JSON.parse(localStorage.getItem(KEY)||'{}');punten=sv.punten|0;best=sv.best|0;
+ if(sv.diff)diff=sv.diff;(sv.keys||[]).forEach(function(k){if(CATS[k])sel[k]=1})}catch(e){}
+if(!Object.keys(sel).length)sel={lengte:1,massa:1,tijd:1};
+function save(){try{localStorage.setItem(KEY,JSON.stringify({punten:punten,best:best,diff:diff,keys:Object.keys(sel)}))}catch(e){}}
+
+function show(id){['start','game','end'].forEach(function(x){$('#'+x).hidden=x!==id});window.scrollTo(0,0)}
+function stats(){$('#pt').textContent=punten;$('#st').textContent=streak;$('#best').textContent=best?'🏆 Beste ronde: '+best+' van '+N+' goed':''}
+function chips(){
+ var h='';Object.keys(CATS).forEach(function(k){h+='<button class="chip" data-k="'+k+'" aria-pressed="'+!!sel[k]+'">'+CATS[k].icon+' '+CATS[k].naam+'</button>'});
+ h+='<button class="chip" data-all="1" aria-pressed="false">✨ Alles</button>';
+ $('#cats').innerHTML=h;
+ document.querySelectorAll('#lvl .chip').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.d===diff)});
+ $('#go').disabled=!Object.keys(sel).length;
+}
+$('#cats').addEventListener('click',function(e){
+ var b=e.target.closest('button');if(!b)return;
+ if(b.dataset.all){Object.keys(CATS).forEach(function(k){sel[k]=1})}else{if(sel[b.dataset.k])delete sel[b.dataset.k];else sel[b.dataset.k]=1}
+ chips();save();
+});
+$('#lvl').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;diff=b.dataset.d;chips();save()});
+
+function fb(cls,html){var f=$('#fb');f.className='fb '+cls;f.innerHTML=html}
+function start(){G={n:0,goed:0};streak=0;stats();show('game');next()}
+function next(){
+ G.n++;G.q=gen(Object.keys(sel),diff);G.tries=0;G.hint=false;G.done=false;
+ var q=G.q;
+ $('#vnr').textContent='Vraag '+G.n+' van '+N;$('#vcat').textContent=CATS[q.k].icon+' '+CATS[q.k].naam;
+ $('#prog').style.width=((G.n-1)/N*100)+'%';
+ $('#q').innerHTML='Zet om:<br><em>'+fmt(q.v)+' '+q.from+'</em> = ? '+q.to;
+ $('#u2').textContent=q.to;
+ var i=$('#inp');i.value='';i.disabled=false;i.focus();
+ $('#chk').hidden=false;$('#hnt').hidden=false;$('#nxt').hidden=true;
+ fb('','');
+}
+function finish(ok,txt){
+ G.done=true;$('#inp').disabled=true;$('#chk').hidden=true;$('#hnt').hidden=true;
+ var nx=$('#nxt');nx.hidden=false;nx.textContent=G.n>=N?'Bekijk resultaat 🏁':'Volgende ▶';nx.focus();
+ $('#prog').style.width=(G.n/N*100)+'%';
+ fb(ok?'ok pop':'bad',txt);stats();save();
+}
+function uitleg(q){return '1 '+q.from+' = '+fmt(q.ratio)+' '+q.to+', dus '+fmt(q.v)+' × '+fmt(q.ratio)+' = <b>'+fmt(q.ans)+' '+q.to+'</b>'}
+function check(){
+ if(!G||G.done)return;var q=G.q,x=parse($('#inp').value);
+ if(isNaN(x)){fb('bad shake','Vul een getal in, bijvoorbeeld 12,5');return}
+ G.tries++;
+ if(close(x,q.ans)){
+  var p=(G.hint||G.tries>1?5:10)+(G.tries===1?Math.min(streak,5):0);
+  punten+=p;streak++;G.goed++;
+  finish(true,'✅ Goed! +'+p+' punten<br><small>'+uitleg(q)+'</small>');return;
+ }
+ var tip='';
+ if(close(x,r12(q.v/q.ratio)))tip='Je hebt de omrekening omgekeerd. Ga je naar een '+(q.ratio>1?'kleinere':'grotere')+' eenheid, dan wordt het getal '+(q.ratio>1?'groter':'kleiner')+'.';
+ else if(x>0&&Number.isInteger(Math.round(Math.log10(x/q.ans)*1e6)/1e6)&&Math.abs(Math.log10(x/q.ans))>0)tip='Het cijfer klopt, maar de komma staat op de verkeerde plek.';
+ if(G.tries>=2){streak=0;finish(false,'❌ Niet goed. Het juiste antwoord:<br>'+uitleg(q));return}
+ var e=$('#inp');e.classList.remove('shake');void e.offsetWidth;e.classList.add('shake');e.select();
+ fb('bad shake','🤔 Nog niet goed. '+tip+' Probeer het nog een keer (of gebruik 💡).');
+}
+function hint(){
+ if(!G||G.done)return;G.hint=true;var q=G.q;
+ fb('hint','💡 <b>1 '+q.from+' = '+fmt(q.ratio)+' '+q.to+'</b><br>'+(q.ratio>1?'Je gaat naar een kleinere eenheid: het getal wordt groter (×).':'Je gaat naar een grotere eenheid: het getal wordt kleiner (÷).'));
+ $('#inp').focus();
+}
+function end(){
+ var g=G.goed;if(g>best){best=g;save()}
+ var f=g/N;$('#emo').textContent=f>=.9?'🏆':f>=.7?'🎉':f>=.5?'👍':'💪';
+ $('#res').textContent=g+' van '+N+' goed';
+ $('#msg').textContent=f>=.9?'Fantastisch! Je beheerst het omrekenen.':f>=.7?'Goed gedaan! Nog even oefenen en je bent er.':f>=.5?'Prima begin. Gebruik de hints om de omrekenfactoren te leren.':'Blijven oefenen! Begin eventueel met niveau Makkelijk.';
+ stats();show('end');
+ if(f>=.7&&!matchMedia('(prefers-reduced-motion:reduce)').matches)for(var i=0;i<30;i++){var c=document.createElement('span');c.className='cf';c.textContent=rnd(['🎉','⭐','🚀','✨']);c.style.left=Math.random()*100+'vw';c.style.animationDuration=(2+Math.random()*2)+'s';document.body.appendChild(c);setTimeout(function(el){el.remove()},4500,c)}
+}
+$('#go').onclick=start;$('#again').onclick=start;$('#home').onclick=function(){show('start')};
+$('#chk').onclick=check;$('#hnt').onclick=hint;
+$('#nxt').onclick=function(){G.n>=N?end():next()};
+$('#inp').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();G&&G.done?$('#nxt').click():check()}});
+document.addEventListener('keydown',function(e){if(e.key==='Enter'&&G&&G.done&&document.activeElement===document.body)$('#nxt').click()});
+chips();stats();
+window.Eenheden={gen:gen,parse:parse,fmt:fmt,CATS:CATS};
+})();
+</script>
+</body>
+</html>
